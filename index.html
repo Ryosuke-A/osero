@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D オセロゲーム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>3D オセロ</h1>
+            <div class="game-info">
+                <div class="current-player">
+                    <span>現在のプレイヤー: </span>
+                    <span id="current-player">黒</span>
+                </div>
+                <div class="score">
+                    <span>黒: <span id="black-score">2</span></span>
+                    <span>白: <span id="white-score">2</span></span>
+                </div>
+            </div>
+        </header>
+        
+        <div id="game-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button id="reset-btn">リセット</button>
+            <div class="status" id="status-message"></div>
+        </div>
+    </div>
+    
+    <!-- ゲーム結果モーダル -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="result-title">ゲーム終了</h2>
+            <div id="result-details"></div>
+            <button id="close-result-btn">閉じる</button>
+            <button id="new-game-btn">新しいゲーム</button>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
